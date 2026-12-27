@@ -743,6 +743,8 @@ a.PlanningCyclePPV:hover { color: var(--hover-text-color); }
   --wmg-accent: var(--raw-brand-color);
   --wmg-glow: rgba(200, 16, 46, 0.75);
   --wmg-dark: #120306;
+  --wmg-wash: 200 16 46;
+  --wmg-wash-dark: rgba(60, 0, 10, 0.9);
   container-type: inline-size;
   position: relative;
   width: 100%;
@@ -752,8 +754,8 @@ a.PlanningCyclePPV:hover { color: var(--hover-text-color); }
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
   background:
-    radial-gradient(ellipse 70% 60% at 50% 35%, color-mix(in srgb, var(--wmg-accent) 55%, transparent), transparent 70%),
-    linear-gradient(160deg, #000 0%, var(--wmg-dark) 45%, color-mix(in srgb, var(--wmg-accent) 35%, #000) 100%);
+    radial-gradient(ellipse 70% 60% at 50% 35%, color-mix(in srgb, var(--wmg-accent) 45%, transparent), transparent 70%),
+    linear-gradient(160deg, #000 0%, var(--wmg-dark) 45%, color-mix(in srgb, var(--wmg-accent) 18%, #000) 100%);
   font-family: var(--font-3);
   color: #fff;
 }
@@ -762,23 +764,59 @@ a.PlanningCyclePPV:hover { color: var(--hover-text-color); }
   --wmg-accent: var(--sd-brand-color);
   --wmg-glow: rgba(47, 127, 224, 0.8);
   --wmg-dark: #020a1c;
+  --wmg-wash: 0 87 184;
+  --wmg-wash-dark: rgba(0, 14, 48, 0.9);
 }
 
 .WMGStreaks {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+}
+
+/* The stripes scroll slowly sideways, only while the card is on screen (.is-visible). Only
+   transform is animated, so the browser slides one ready-made layer instead of redrawing.
+   --wmg-loop is one full stripe repeat measured sideways (12.8cqw / sin 24deg), so it loops seamlessly. */
+.WMGStreaks::before {
+  --wmg-loop: 31.47cqw;
+  content: "";
+  position: absolute;
+  inset: 0 0 0 calc(-1 * var(--wmg-loop));
   background: repeating-linear-gradient(
     -24deg,
-    transparent 0 6cqw,
-    color-mix(in srgb, var(--wmg-accent) 22%, transparent) 6cqw 6.4cqw
+    transparent 0 1cqw,
+    color-mix(in srgb, var(--wmg-accent) 30%, transparent) 4cqw,
+    transparent 7cqw 9cqw,
+    color-mix(in srgb, var(--wmg-accent) 45%, transparent) 9cqw 9.4cqw,
+    transparent 9.4cqw 12.8cqw
   );
-  mask-image: linear-gradient(to bottom, #000, transparent 75%);
+  animation: wmgScroll 10s linear infinite paused;
+}
+
+.WMG.is-visible .WMGStreaks::before { animation-play-state: running; }
+
+@keyframes wmgScroll {
+  to { transform: translateX(var(--wmg-loop)); }
 }
 
 .WMGSpotlight {
   position: absolute;
   inset: -20% 25% 30%;
   background: radial-gradient(ellipse at top, rgba(255, 255, 255, 0.28), transparent 65%);
+  pointer-events: none;
+}
+
+/* Championship matches: the belt, large and faint behind the superstars, fading out at its edges. */
+.WMGBelt {
+  position: absolute;
+  left: 3cqw;
+  top: 2cqw;
+  width: 90cqw;
+  height: 44cqw;
+  object-fit: contain;
+  opacity: 0.75; /* 75% see-through */
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
   pointer-events: none;
 }
 
@@ -807,129 +845,184 @@ a.PlanningCyclePPV:hover { color: var(--hover-text-color); }
   border: 0.15cqw solid var(--wmg-accent);
 }
 
-/* Photos sit on the "stage" and run down behind the name banner. */
+/* The superstars' space, and (as a second copy on top) their name plates'.
+   Keep in step with STAGE_WIDTH / STAGE_HEIGHT in WeeklyMatchGraphic. */
 .WMGStage {
   position: absolute;
-  inset: 8.5cqw 2cqw 12.5cqw;
+  left: 2cqw;
+  width: 96cqw;
+  bottom: 7.5cqw;
+  height: 44cqw;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1cqw;
+  flex-direction: column;
 }
 
-.WMGSideWrap {
+.WMGRow {
+  flex: 1;
+  min-height: 0;
   display: flex;
-  align-items: center;
-  gap: 1cqw;
+  justify-content: center;
 }
 
-/* Each side (or, for 3+ way matches, everyone) is a grid: WeeklyMatchGraphic picks the
-   column count and photo size that make the photos as big as possible. */
-.WMGSide {
-  display: grid;
-  grid-template-columns: repeat(var(--wmg-cols, 1), var(--wmg-photo));
-  justify-content: center;
-  gap: 1.2cqw;
+.WMGCell {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
 }
+
+/* People stand shoulder to shoulder, with later lines in front of earlier ones. */
+.WMGLine {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+}
+.WMGLine + .WMGLine { margin-top: var(--wmg-overlap-y); }
+.WMGPhoto + .WMGPhoto { margin-left: var(--wmg-overlap-x); }
 
 .WMGPhoto {
-  box-sizing: border-box;
+  position: relative;
+  flex: none;
   width: var(--wmg-photo);
-  /* Roster cards are 734x984 with the name plate in the bottom quarter: crop to the photo. */
-  aspect-ratio: 734 / 730;
+  aspect-ratio: 1;
+  transform-origin: bottom; /* close-ups are scaled down (photoScaling in WeeklyMatchGraphic) */
   overflow: hidden;
-  border-radius: 0.6cqw;
-  border: 0.25cqw solid color-mix(in srgb, var(--wmg-accent) 70%, #fff);
-  box-shadow: 0 0 2.5cqw var(--wmg-glow), 0 1cqw 2cqw rgba(0, 0, 0, 0.8);
-  background: #0b0b0b;
+  /* Soften the straight edges where the roster photo was cropped. */
+  mask-image:
+    linear-gradient(to right, transparent, #000 9%, #000 91%, transparent),
+    linear-gradient(to top, transparent, #000 14%, #000 95%, transparent);
+  mask-composite: intersect;
 }
 
+/* Roster cards are 734x984 cut-outs in a thin black frame with the name plate in the
+   bottom quarter: zoom in just enough to lose the frame and the plate.
+   The aspect-ratio is needed for lazy loading: without a height before it has loaded, the
+   image sits entirely above the photo's clipped box, never counts as visible, and never loads. */
 .WMGPhoto img {
   display: block;
-  width: 100%;
+  width: 105.5%;
+  max-width: none;
   height: auto;
+  aspect-ratio: 734 / 984;
+  margin: -2.75% 0 0 -2.75%;
 }
 
 .WMGSilhouette {
   display: block;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at 50% 30%, #2b2b2b, #050505 75%);
 }
 
 .WMGSilhouette circle,
 .WMGSilhouette path {
-  fill: #151515;
+  fill: #0a0a0a;
   stroke: var(--wmg-accent);
-  stroke-width: 1.5;
+  stroke-width: 1;
 }
 
 .WMGSilhouette text {
-  fill: var(--wmg-accent);
+  fill: #fff;
   font-family: var(--font-3);
   font-size: 22px;
 }
 
+/* See-through wash (red on RAW, blue on Smackdown) in front of the superstars, strongest at the bottom. */
+.WMGForeground {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, var(--wmg-wash-dark) 0%, rgb(var(--wmg-wash) / 0.68) 16%, rgb(var(--wmg-wash) / 0.26) 42%, transparent 68%),
+    linear-gradient(to right, rgb(var(--wmg-wash) / 0.3), transparent 20%, transparent 80%, rgb(var(--wmg-wash) / 0.3));
+}
+
 .WMGVs {
+  position: absolute;
+  left: 50%;
+  top: 25cqw;
   font-size: 9cqw;
   line-height: 1;
-  padding: 0 0.5cqw;
   color: #fff;
   -webkit-text-stroke: 0.25cqw var(--wmg-accent);
   text-shadow: 0 0 2cqw var(--wmg-glow), 0 0.5cqw 1cqw #000;
-  transform: skew(-8deg);
+  transform: translate(-50%, -50%) skew(-8deg);
 }
 
-.WMGBanner {
-  position: absolute;
-  left: 4%;
-  right: 4%;
-  bottom: 2.5cqw;
-  z-index: 2;
-  padding: 1cqw 2cqw 1.1cqw;
+/* ---------- Name plates ---------- */
+
+.WMGPlateRow { display: flex; justify-content: center; }
+
+.WMGPlate {
+  box-sizing: border-box;
+  flex: none;
+  margin: 0 0.8cqw 0.8cqw;
+  padding: 0 0.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  border-radius: 0.6cqw;
-  background: linear-gradient(90deg, var(--wmg-accent), rgba(0, 0, 0, 0.88) 22%, rgba(0, 0, 0, 0.88) 78%, var(--wmg-accent));
-  border: 0.15cqw solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 0.6cqw 2cqw rgba(0, 0, 0, 0.8);
-}
-
-.WMGNames {
-  font-size: var(--wmg-names, 4.2cqw);
+  text-wrap: balance;
   line-height: 1.1;
   text-transform: uppercase;
-  letter-spacing: 0.15cqw;
-  /* Long lists wrap onto a second line instead of being cut off. */
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, rgba(8, 8, 10, 0.95) 55%, var(--wmg-accent) 130%);
+  border-left: 0.7cqw solid var(--wmg-accent);
+  box-shadow: 0 0.6cqw 1.6cqw rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  transform: translateX(-100cqw) skewX(-12deg);
 }
 
-.WMGNames em {
-  font-style: normal;
-  color: var(--Secondary-color);
-  font-size: 0.75em;
-  padding: 0 0.8cqw;
+.WMGPlate--right {
+  background: linear-gradient(270deg, rgba(8, 8, 10, 0.95) 55%, var(--wmg-accent) 130%);
+  border-left: none;
+  border-right: 0.7cqw solid var(--wmg-accent);
+  transform: translateX(100cqw) skewX(-12deg);
 }
+
+.WMGPlate span {
+  display: block;
+  transform: skewX(12deg);
+  text-shadow: 0 0.2cqw 0.4cqw #000;
+}
+
+.WMG.is-in .WMGPlate {
+  opacity: 1;
+  transform: skewX(-12deg);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--wmg-delay, 0s), opacity 0.2s linear var(--wmg-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .WMGStreaks::before { animation: none; }
+  .WMGPlate,
+  .WMG.is-in .WMGPlate { opacity: 1; transform: skewX(-12deg); transition: none; }
+}
+
+/* ---------- Title / match type strip ---------- */
 
 .WMGDetails {
+  position: absolute;
+  inset: auto 2cqw 1.4cqw;
+  height: 5cqw;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 0.8cqw;
-  margin-top: 0.4cqw;
-  font-family: var(--font-1);
-  font-weight: bold;
-  font-size: 1.6cqw;
+  gap: 1.2cqw;
+  font-size: 2.7cqw;
+  line-height: 1;
   text-transform: uppercase;
   letter-spacing: 0.1cqw;
+  white-space: nowrap;
+  text-shadow: 0 0.2cqw 0.6cqw #000;
 }
 
 .WMGDetails img {
-  height: 2.6cqw;
+  height: 4.6cqw;
   width: auto;
+  filter: drop-shadow(0 0.3cqw 0.6cqw rgba(0, 0, 0, 0.8));
 }
 
 .WMGTitle { color: var(--Secondary-color); }
-.WMGDot { opacity: 0.6; }
+.WMGTitle + .WMGType { padding-left: 1.2cqw; border-left: 0.2cqw solid rgba(255, 255, 255, 0.5); }
+.WMGType { font-size: 2.1cqw; }

@@ -3,7 +3,7 @@
 // "Recent Matches" for the superstar pop-up (WrestlerModal.tsx), newest first, from
 // every PPV page's match cards (PPVPages/ppvPages.ts), dated from ppvCalendar.ts (or the
 // page's own date text for PPVs not on the calendar). Weekly shows are left out — their
-// results aren't recorded. Only PPVs up to the latest one (currentPPV.ts) count — anything after that hasn't
+// results aren't recorded. Only PPVs up to the latest one (currentPPV.ts, every night of it) count — anything after that hasn't
 // happened yet in the universe. A finished match is written "<winners> Def. <losers>",
 // which gives the result; one still written "A Vs B" has none.
 //
@@ -37,7 +37,9 @@ const addDaysKey = (key: string, days: number) => {
 };
 
 // `who` = the text names are looked for in (the participant list if the match has one).
-const PPV_MATCHES: (RecentMatch & { who: string; sides: MatchSides })[] = PPV_PAGES.flatMap((page) =>
+// `firstNight` = when the PPV started — a multi-night PPV counts as one show, so Night 2 of
+// the current PPV is included along with Night 1.
+const PPV_MATCHES: (RecentMatch & { who: string; sides: MatchSides; firstNight: string })[] = PPV_PAGES.flatMap((page) =>
   page.events.flatMap((event) => {
     const firstNight = eventDate(page, event);
     if (!firstNight) return []; // no date yet, so it can't be placed in time
@@ -52,6 +54,7 @@ const PPV_MATCHES: (RecentMatch & { who: string; sides: MatchSides })[] = PPV_PA
       match: m.match,
       type: m.type,
       title: m.title ?? "",
+      firstNight,
       who: entrantsText(m),
       sides: resultOf(m),
     }));
@@ -74,7 +77,7 @@ export function findRecentMatches(names: string[]): RecentMatch[] {
   const involves = (text: string) => patterns.some((p) => p.test(text));
 
   return PPV_MATCHES
-    .filter((m) => m.date <= latest && involves(m.who))
+    .filter((m) => m.firstNight <= latest && involves(m.who))
     .map((m): RecentMatch => {
       const { id, date, event, eventLink, matchLink, match, type, title, sides } = m;
       const base = { id, date, event, eventLink, matchLink, match, type, title };

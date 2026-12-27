@@ -66,6 +66,7 @@ const rosterData: Record<string, Wrestler[]> = {
         { src: "/Images/Roster/BookerT.webp", name: "Booker T", gender: "Man", tag: "SD" , tag2: "GM"},
         { src: "/Images/Roster/BraunStrowman.webp", name: "Braun Strowman", gender: "Man", tag: "A"},
         { src: "/Images/Roster/BrayWyatt.webp", name: "Bray Wyatt", gender: "Man", tag: "L"},
+        { src: "/Images/Roster/BrieBella.webp", name: "Brie Bella", gender: "Women", tag: "SD"},
         { src: "/Images/Roster/BrockLesnar.webp", name: "Brock Lesnar", gender: "Man", tag: "R"},
         { src: "/Images/Roster/BronBreakker.webp", name: "Bron Breakker", gender: "Man", tag: "SD"},
         { src: "/Images/Roster/BronsonReed.webp", name: "Bronson Reed", gender: "Man", tag: "R"},
@@ -241,7 +242,7 @@ const rosterData: Record<string, Wrestler[]> = {
  // ------- N ---------
 
         { src: "/Images/Roster/Naomi.webp", name: "Naomi", gender: "Women", tag: "R"},
-        { src: "/Images/Roster/Natalya.webp", name: "Natalya", gender: "Women", tag: "r"},
+        { src: "/Images/Roster/Natalya.webp", name: "Natalya", gender: "Women", tag: "R"},
         { src: "/Images/Roster/NathanFrazer.webp", name: "Nathan Frazer", gender: "Man", tag: "R"},
         { src: "/Images/Roster/NewJack.webp", name: "New Jack", gender: "Man", tag: "L"},
         { src: "/Images/Roster/NiaJax.webp", name: "Nia Jax", gender: "Women", tag: "SD"},
@@ -286,6 +287,7 @@ const rosterData: Record<string, Wrestler[]> = {
         { src: "/Images/Roster/RomanReigns.webp", name: "Roman Reigns", gender: "Man", tag: "SD"},
         { src: "/Images/Roster/Rosey.webp", name: "Rosey", gender: "Man", tag: "L"},
         { src: "/Images/Roster/RoxannePerez.webp", name: "Roxanne Perez", gender: "Women", tag: "SD"},
+        { src: "/Images/Roster/RoyceKeys.webp", name: "Royce Keys", gender: "Man", tag: "R"},
         { src: "/Images/Roster/Rusev.webp", name: "Rusev", gender: "Man", tag: "R"},
 
  // ------- S ---------
@@ -297,7 +299,7 @@ const rosterData: Record<string, Wrestler[]> = {
         { src: "/Images/Roster/ScottHall.webp", name: "Scott Hall", gender: "Man", tag: "L"},
         { src: "/Images/Roster/ScottSteiner.webp", name: "Scott Steiner", gender: "Man", tag: "L"},
         { src: "/Images/Roster/SethRollins.webp", name: "Seth Rollins", gender: "Man", tag: "SD"},
-        { src: "/Images/Roster/ShawnMichaels.webp", name: "Shawn Michaels", gender: "Man", tag: "U"},
+        { src: "/Images/Roster/ShawnMichaels.webp", name: "Shawn Michaels", gender: "Man", tag: "SD"},
         { src: "/Images/Roster/ShawnSpears.webp", name: "Shawn Spears", gender: "Man", tag: "R"},
         { src: "/Images/Roster/ShaynaBaszler.webp", name: "Shayna Baszler", gender: "Women", tag: "A"},
         { src: "/Images/Roster/Sheamus.webp", name: "Sheamus", gender: "Man", tag: "SD"},
@@ -383,7 +385,7 @@ const rosterData: Record<string, Wrestler[]> = {
        { src: "/Images/Roster/ZoeyStark.webp", name: "Zoey Stark", gender: "Women", tag: "SD"},
   ],
   "Tag Teams": [
-    { src: "/Images/Roster/TagTeam/AlphaAcadamy.webp", name: "Alpha Acadamy", tag: "R", members: ["Otis", "Akira Tozawa","Maxxine Dupri"]},
+    { src: "/Images/Roster/TagTeam/AlphaAcadamy.webp", name: "Alpha Acadamy", tag: "R", members: ["Otis", "Akira Tozawa","Maxxine Dupri"], aliases: ["Alpha Academy"]},
     { src: "/Images/Roster/TagTeam/AmericanMade.webp", name: "American Made", tag: "SD", members: ["Brutus Creed","Julius Creed"]},
     { src: "/Images/Roster/TagTeam/PerrosDelMal.webp", name: "Perros Del Mal", tag: "R", members: ["Angel","Berto","Dominik Mysterio"]},
     { src: "/Images/Roster/TagTeam/DudleyBoys.webp", name: "Dudley Boys", tag: "SD", members: ["Bubba Ray Dudley","D-von Dudley"]},

@@ -60,6 +60,12 @@ export const TITLE_OPTIONS = [...Object.keys(TITLE_COLLECTIONS), ...Object.keys(
 
 export const titleLabel = (abbr: string) => TITLE_OPTIONS.find((t) => t.abbr === abbr)?.label ?? abbr;
 
+/** Full championship name ("Intercontinental" -> "Intercontinental Championship"); briefcases keep their own name. */
+export const titleName = (abbr: string) => {
+  const label = titleLabel(abbr);
+  return /championship|title|briefcase|money in the bank/i.test(label) ? label : `${label} Championship`;
+};
+
 export const newMatch = (): PlannedMatch => ({
   id: crypto.randomUUID(),
   competitors: "",

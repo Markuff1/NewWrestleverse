@@ -1,9 +1,9 @@
 // currentPPV.ts
 
 export const currentPPV = {
-  name: "Summerslam",
-  location: "Scottrade Centre, St Louis, Missouri",
-  date: "Saturday, August 19th, 2028, 7e/5p",
-  image: "/Images/PPV/SummerSlam/SS2028.webp",
-  link: "/Summerslam"
+  name: "Survivor Series",
+  location: "Daikin Park, Houston, Texas",
+  date: "Saturday, November 18th 2028, 7e/5p",
+  image: "/Images/PPV/SurvivorSeries/SS2028.webp",
+  link: "/SurvivorSeries"
 };

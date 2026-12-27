@@ -3,19 +3,13 @@ import "./Planning.css";
 import { Link } from "react-router-dom";
 import MatchTypeTooltip from "../PPVPages/MatchTypeTooltop";
 import WeeklyMatchGraphic from "./WeeklyMatchGraphic";
-import { SHOWS, fullDateLabel, isFilled, titleLabel, type PlannedMatch, type ShowKind } from "./planData";
+import { SHOWS, fullDateLabel, isFilled, titleName, type PlannedMatch, type ShowKind } from "./planData";
 
 type PlannedShowCardProps = {
   show: ShowKind;
   date: Date;
   dateKey: string;
   matches: PlannedMatch[];
-};
-
-/** Full championship name for the summary ("Intercontinental" -> "Intercontinental Championship"). */
-const titleName = (championship: string) => {
-  const label = titleLabel(championship);
-  return /championship|title|briefcase|money in the bank/i.test(label) ? label : `${label} Championship`;
 };
 
 /**
@@ -60,7 +54,7 @@ function PlannedShowCard({ show, date, dateKey, matches }: PlannedShowCardProps)
                 <tr key={match.id}>
                   <td>{i + 1}</td>
                   <td>{match.competitors || "TBA"}</td>
-                  <td>{match.championship ? titleLabel(match.championship) : "-"}</td>
+                  <td>{match.championship ? titleName(match.championship) : "-"}</td>
                   <td>{match.matchType || "-"}</td>
                 </tr>
               ))}

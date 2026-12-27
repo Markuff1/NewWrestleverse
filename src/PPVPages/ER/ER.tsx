@@ -2,7 +2,19 @@ import PPVShow, { Match, PPVEvent } from "../../PPVShow";
 
 // ---------- Match Cards ----------
 const matchCard2028: Match[] = [
-]
+  { match: "Bron Breakker Def. Ilja Dragunov (c)", title: "United States Championship", type: "Falls Count Anywhere Match" },
+  { match: "Jacy Jayne (c) Def. Jordynne Grace", title: "Women's Intercontinental Championship", type: "Extreme Rules Match" },
+  { match: "Kane Def. Oba Femi", title: "", type: "Ambulance Match" },
+  { match: "Lucha Brothers (c) Def. Perros Del Mal and Usos", title: "Raw Tag Team Championships", type: "Triple Threat Tag Team Ladder Match" },
+  { match: "Alba Fyre (c) Def. Raquel Rodriguez and Roxanne Perez", title: "Women's United States Championship", type: "Triple Threat Match" },
+  { match: "Carmelo Hayes (c) Def. Dominik Mysterio", title: "Intercontinental Championship", type: "Extreme Rules Match" },
+  { match: "Kevin Owens Def. Shawn Michaels", title: "", type: "2 Out of 3 Falls Match" },
+  { match: "Rhea Ripley (c) Def. Stephanie Vaquer", title: "Women's Undisputed Championship", type: "Extreme Rules Match" },
+  { match: "Johnny Gargano (c) Def. CM Punk", title: "World Heavyweight Championship", type: "Submission Match" },
+  { match: "Naomi (c) Def. Becky Lynch and Charlotte Flair", title: "Women's World Championship", type: "Ladder Match" },
+  { match: "Seth Rollins Vs Jeff Hardy", title: "WWE Undisputed Championship", type: "Extreme Rules Match" },
+  { match: "Triple H Vs Gunther", title: "", type: "Last Man Standing Match" },
+];
 
 const matchCard2027: Match[] = [
   { match: "Bron Breakker (c) Def. Ethan Page", title: "Intercontinental Championship", type: "Extreme Rules Match" },

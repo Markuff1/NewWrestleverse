@@ -7,7 +7,7 @@ const matchCard2027: Match[] = [
   { match: "Shayna Baszler (c) Def. Bianca Belair", title: "Women's Intercontinental Championship", type: "Normal Match" },
   { match: "Dudley Boys (c) Def. Viking Raiders", title: "Raw Tag Team Championships", type: "Normal Match" },
   { match: "Bronson Reed Def. Sheamus (c) and AJ Styles and Sami Zayn", title: "United States Championship", type: "Normal Match" },
-  { match: "Nikki Bella (c) Def. Natayla", title: "Women's United States Championship", type: "Normal Match" },
+  { match: "Nikki Bella (c) Def. Natalya", title: "Women's United States Championship", type: "Normal Match" },
   { match: "CM Punk Def. Gunther", title: "", type: "Last Man Standing Match" },
   { match: "Raquel Roderiques (c) Def. Rhea Ripley", title: "Women's Undisputed Championship", type: "Normal Match" },
   { match: "Seth Rollins (c) Def. Randy Orton", title: "World Heavyweight Championship", type: "Extreme Rules Match" },

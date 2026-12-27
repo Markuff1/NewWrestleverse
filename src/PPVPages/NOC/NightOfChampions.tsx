@@ -1,7 +1,21 @@
 import PPVShow, { Match, PPVEvent } from "../../PPVShow";
 
 // ---------- Match Cards ----------
-const matchCard2028: Match[] = [];
+const matchCard2028: Match[] = [
+  { match: "Oba Femi Def. Kane", title: "", type: "Extreme Rules" },
+  { match: "Lucha Brothers (c) Def. Perros Del Mal", title: "Raw Tag Team", type: "Tag Team" },
+  { match: "Ilja Dragunov (c) Def. Jacob Fatu", title: "United States", type: "Normal Match" },
+  { match: "Jacy Jayne (c) Def. Lyra Valkyria", title: "Women's Intercontinental", type: "Normal Match" },
+  { match: "Carmelo Hayes Def. Dominik Mysterio (c) and Tyler Bate", title: "Intercontinental", type: "Triple Threat" },
+  { match: "Alba Fyre (c) Def. Roxanne Perez", title: "Women's United States", type: "Normal Match" },
+  { match: "Shawn Michaels Def. Kevin Owens", title: "", type: "Normal Match" },
+  { match: "Hardy Boys (c) Def. Street Profits", title: "Smackdown Tag Team", type: "Tag Team" },
+  { match: "Bron Breakker Def. Randy Orton", title: "", type: "Normal Match" },
+  { match: "Rhea Ripley (c) Def. Tiffany Stratton", title: "Women's Undisputed", type: "Normal Match" },
+  { match: "Johnny Gargano (c) Def. CM Punk", title: "World Heavyweight", type: "Normal Match" },
+  { match: "Naomi (c) Def. Becky Lynch and Charlotte Flair", title: "Women's World", type: "Triple Threat" },
+  { match: "Seth Rollins (c) Def. Umaga", title: "WWE Undisputed", type: "Normal Match" }
+];
 
 const matchCard2027: Match[] = [
   { match: "Bron Breakker (c) Def. Logan Paul and Rusev", title: "Intercontinental Championship", type: "Triple Threat Match" },
@@ -38,8 +52,8 @@ export const NOCEvents: PPVEvent[] = [
   {
     year: 2028,
     banner: "/Images/PPV/NOC/NOCHeader2028.webp",
-    location: "",
-    date: "Saturday, September 16th 2028, 2pm ET / 11am PT",
+    location: "FedEx Forum, Memphis, Tennessee",
+    date: "Saturday, September 16th 2028, 7e/5p",
     matches: matchCard2028,
     imageFolder: "NOC/2028MC",
   },
